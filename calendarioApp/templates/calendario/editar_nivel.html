@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSite</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="/static/css/meu.css">
+    
+</head>
+<body>
+<h1 class='text-info'>Editar Niveis</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form}}
+    <input type="submit" value="Salvar" class = 'btn btn-success'>
+</form>
+<div class = "row">
+{% for nivel in nivels%}
+    <div class="col-sm-12 col-md-6 col-lg-3">
+    <div class='card'>
+        <div>ID: {{ nivel.id_nivel}} </div>
+        <div>Nivel: {{ nivel.nome_nivels}}</div>
+        <a href="{% url 'deletar_nivel' nivel.id_nivel %}" class="btn btn-danger" onclick="return confirm('Deseja excluir?')">Deletar</a>
+    </div>
+
+    </div>
+
+{% endfor %}
+</div>
+
+</body>
+</html>

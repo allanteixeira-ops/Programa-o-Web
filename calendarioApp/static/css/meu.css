@@ -1,0 +1,22 @@
+h2 {
+    background: chartreuse;
+
+
+}
+
+#dif{
+    background: antiquewhite ;
+
+}
+
+.igual{
+    border: solid 1px black;
+    color:blue;
+    padding:20px;
+}
+.igual:hover{
+    background:lightblue;
+    padding: 50px;
+
+
+}
